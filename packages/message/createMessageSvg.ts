@@ -11,6 +11,8 @@ const SIZE_CELL = 16;
 const STEP_MS = 27;
 const HOLD_MS = 5500;
 const HEIGHT = 7;
+/** how far the snake goes once out of the picture, the longer the more the words stay alone */
+const AWAY_STEPS = 14;
 
 const toKey = ({ x, y }: Point) => `${x},${y}`;
 const lerp = (k: number, a: number, b: number) => (1 - k) * a + k * b;
@@ -38,7 +40,7 @@ const byDate = (a: Point, b: Point) => a.x - b.x || a.y - b.y;
 
 /**
  * Compute the route of the head, and when each cell is eaten.
- * The words are eaten last, once the snake has circled them.
+ * The words are eaten last, once the snake has left and come back.
  */
 export const createRoute = (cells: Point[], words: string) => {
   const width = Math.max(...cells.map((c) => c.x)) + 1;
@@ -83,15 +85,21 @@ export const createRoute = (cells: Point[], words: string) => {
   );
   const wordsAloneStep = route.length - 1;
 
+  // leave the picture, so the words are left alone, and come back from the other side
   {
     const { x, y } = route[route.length - 1];
-    const [near, far] = y > 3 ? [HEIGHT, -1] : [-1, HEIGHT];
-    const [first, second] = y > 3 ? [-1, width] : [width, -1];
-    goTo(x, near);
-    goTo(first, near);
-    goTo(first, far);
-    goTo(second, far);
-    goTo(second, near);
+    const leftward = x < width / 2;
+    const direction = leftward ? 1 : -1;
+    const exit = leftward ? -4 : width + 3;
+    const entrance = leftward ? width + 3 : -4;
+    const hidden = entrance + direction * AWAY_STEPS;
+
+    goTo(x, y > 3 ? HEIGHT : -1);
+    goTo(exit, route[route.length - 1].y);
+    goTo(exit, HEIGHT + 5);
+    goTo(hidden, HEIGHT + 5);
+    goTo(hidden, -1);
+    goTo(leftward ? width - 3 : 2, -1);
   }
   const wordsEatenStep = route.length;
 
