@@ -14,6 +14,18 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version: 1.3.4
+
+      - run: bun install --frozen-lockfile
+
+      - name: generate the snakes which leave a message
+        run: bun packages/message/generate.ts "$GITHUB_REPOSITORY_OWNER" dist/message
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -33,6 +45,9 @@ jobs:
       - name: ensure the generated file exists
         run: |
           ls dist
+          test -f dist/message/top.svg
+          test -f dist/message/bottom.svg
+
           test -f dist/only-svg/github-contribution-grid-snake.svg
           test -f dist/only-svg/github-contribution-grid-snake-dark.svg
           test -f dist/only-svg/github-contribution-grid-snake-blue.svg

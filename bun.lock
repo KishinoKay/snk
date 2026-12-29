@@ -86,6 +86,15 @@
         "wrangler": "4.49.0",
       },
     },
+    "packages/message": {
+      "name": "@snk/message",
+      "version": "1.0.0",
+      "dependencies": {
+        "@snk/github-user-contribution": "1.0.0",
+        "@snk/solver": "1.0.0",
+        "@snk/types": "1.0.0",
+      },
+    },
     "packages/solver": {
       "name": "@snk/solver",
       "version": "1.0.0",
@@ -270,6 +279,8 @@
     "@snk/github-user-contribution": ["@snk/github-user-contribution@workspace:packages/github-user-contribution"],
 
     "@snk/github-user-contribution-service": ["@snk/github-user-contribution-service@workspace:packages/github-user-contribution-service"],
+
+    "@snk/message": ["@snk/message@workspace:packages/message"],
 
     "@snk/solver": ["@snk/solver@workspace:packages/solver"],
 

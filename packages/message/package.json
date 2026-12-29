@@ -1,0 +1,9 @@
+{
+  "name": "@snk/message",
+  "version": "1.0.0",
+  "dependencies": {
+    "@snk/github-user-contribution": "1.0.0",
+    "@snk/solver": "1.0.0",
+    "@snk/types": "1.0.0"
+  }
+}
